@@ -1,0 +1,150 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sporsal Talk — Arda için Şaka</title>
+<style>
+  :root{--bg:#0b1220;--card:#0f1724;--accent:#b339ff;--muted:#9aa4b2}
+  body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(135deg,var(--bg),#071026);color:#e6eef8;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+  .container{max-width:720px;width:100%;background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.04)}
+  h1{margin:0 0 6px;font-size:22px;letter-spacing:0.2px}
+  p.lead{margin:0 0 18px;color:var(--muted)}
+  .buttons{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  button{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:inherit;cursor:pointer;font-weight:600}
+  button.primary{background:linear-gradient(90deg,var(--accent),#ff6b6b);border:none;color:#08101a;box-shadow:0 6px 20px rgba(179,57,255,0.12)}
+  button.destructive{background:transparent;border:1px solid rgba(255,80,80,0.18);color:#ffb4b4}
+  .jokes{display:grid;gap:10px;margin-top:12px}
+  .joke{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);font-size:15px}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:13px}
+  .linkbox{display:flex;gap:8px;align-items:center}
+  input.share{background:transparent;border:1px dashed rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:inherit;width:280px;font-size:13px}
+  footer{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+  .pill{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700}
+  @media (max-width:540px){.linkbox{flex-direction:column;align-items:stretch} input.share{width:100%}}
+</style>
+</head>
+<body>
+<div class="container" role="main">
+  <header>
+    <h1>Sporsal Talk — Arda için Gizli Şaka</h1>
+    <p class="lead">Butonlara basınca Arda için komik yazılar açılacak. Bu sayfayı kuzenine yolla ve reaksiyona bak 😄</p>
+  </header>
+
+  <div class="buttons" aria-hidden="false">
+    <button id="mini">Mini Şaka</button>
+    <button id="combo">Kombo x3</button>
+    <button id="mega" class="primary">Mega Mod x5</button>
+    <button id="reset" class="destructive">Resetle</button>
+  </div>
+
+  <div class="jokes" id="jokes" aria-live="polite"></div>
+
+  <div class="meta">
+    <div>Toplam açılan: <span id="count" class="pill">0</span> / <span id="total" class="pill">20</span></div>
+    <div class="linkbox">
+      <input class="share" id="shareInput" readonly />
+      <button id="copyLink">Linki Kopyala</button>
+    </div>
+  </div>
+
+  <footer>Sporsal Talk ❤️ — Bu tamamen şaka amaçlıdır.</footer>
+</div>
+
+<script>
+(function(){
+  const jokes = [
+    "Arda Akdemir ‘Sporsal Talk’ta öyle bir analiz yaptı ki… hakem bile like attı!",
+    "Sporsal Talk: Spor muhabbeti + Arda’nın esprileri = Kardiyo yerine kahkaha!",
+    "Arda’nın favori hareketi: Like curl — 3 set 12 tekrar, nefes ver: ‘Abone ol!’",
+    "Bugün stüdyoda VAR’a gittik… Arda’nın karizmasına ofsayt yok!",
+    "Arda bir video açtı, rakip tribün sessiz: Çünkü bildirimleri açmışlar!",
+    "Sporsal Talk’taki taktik tahtası: %50 strateji, %50 ‘Arda yine güldürdü’",
+    "Arda diyor ki: Form düşüklüğüne karşı çözüm — her gün 1 video + bol kahkaha",
+    "Saha içi istatistik: Arda güldürdüğünde motivasyon %90 artar, kalp atışı hızlanır",
+    "Coach Arda: ‘Isınma bitti, şimdi şakaya başlıyoruz!’",
+    "Sporsal Talk alametifarikası: Bilgi yağmuru, espri fırtınası, Arda kasırgası!",
+    "Arda’nın taktiği: 4-4-2 değil, 4-4-‘gül’ — her dört cümlede bir espri",
+    "Rakip kanal itiraf etti: ‘Arda’nın thumbnail’i bize pres yaptı’",
+    "Arda’nın mikrofona serbest vuruşu: ‘Sporsal Talk’a hoş geldin!’",
+    "Bilimsel gerçek: Arda izleyenlerde mutluluk hormonu %200 artar",
+    "Bugün konu: Dayanıklılık. Arda’nın şakalarına dayanabilir misin?",
+    "Stüdyo kuralı: Ofsayt yok, sıkılmak yasak, kahkaha serbest!",
+    "Arda’nın yeni formatı: ‘Kısa pas, uzun kahkaha’",
+    "Sakatlık raporu: Espri yoğunluğu nedeniyle yanak kaslarında gülme krizi",
+    "Transfer dedikodusu: Neşe, ‘Sporsal Talk’a imzayı attı’",
+    "Arda: ‘Taktik çalışması bende, eğlence sende — PLAY’a bas!’"
+  ];
+
+  const jokesEl = document.getElementById('jokes');
+  const countEl = document.getElementById('count');
+  const totalEl = document.getElementById('total');
+  const shareInput = document.getElementById('shareInput');
+  const copyBtn = document.getElementById('copyLink');
+  const mini = document.getElementById('mini');
+  const combo = document.getElementById('combo');
+  const mega = document.getElementById('mega');
+  const reset = document.getElementById('reset');
+
+  let revealed = [];
+
+  totalEl.textContent = jokes.length;
+
+  function render() {
+    jokesEl.innerHTML = '';
+    revealed.forEach((i, idx) => {
+      const d = document.createElement('div');
+      d.className = 'joke';
+      d.textContent = (idx+1) + '. ' + jokes[i];
+      jokesEl.appendChild(d);
+    });
+    countEl.textContent = revealed.length;
+  }
+
+  function pickRandom(count) {
+    const pool = [];
+    for (let i=0;i<jokes.length;i++) if (!revealed.includes(i)) pool.push(i);
+    for (let k=0;k<count && pool.length>0;k++) {
+      const r = Math.floor(Math.random()*pool.length);
+      revealed.push(pool.splice(r,1)[0]);
+    }
+    render();
+  }
+
+  mini.addEventListener('click',()=>{ pickRandom(1); playBeep(); });
+  combo.addEventListener('click',()=>{ pickRandom(3); playBeep(); });
+  mega.addEventListener('click',()=>{ pickRandom(5); playBeep(); });
+  reset.addEventListener('click',()=>{ revealed=[]; render(); playBeep(); });
+
+  copyBtn.addEventListener('click', async ()=>{
+    try {
+      const url = shareInput.value || window.location.href;
+      await navigator.clipboard.writeText(url);
+      copyBtn.textContent = 'Kopyalandı!';
+      setTimeout(()=>copyBtn.textContent='Linki Kopyala',1200);
+    } catch(e){ alert('Kopyalama desteklenmiyor. URL: ' + (shareInput.value||window.location.href)); }
+  });
+
+  function setShareText() {
+    // Eğer dosyayı bir sunucuya koyarsan doğrudan o URL gözükecek.
+    shareInput.value = window.location.href;
+  }
+  setShareText();
+
+  // küçük ses efekti
+  function playBeep(){ try{ const ctx = new (window.AudioContext||window.webkitAudioContext)(); const o=ctx.createOscillator(); const g=ctx.createGain(); o.type='sine'; o.frequency.value=880; o.connect(g); g.connect(ctx.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.16); setTimeout(()=>o.stop(),180);}catch(e){} }
+
+  // accessibility: allow Enter on focused buttons
+  ['mini','combo','mega','reset'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' ') el.click(); });
+  });
+
+  // initial render (empty)
+  render();
+
+})(); 
+</script>
+</body>
+</html>
